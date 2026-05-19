@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARREDART – Cerca Applicazioni Compilate</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <h1>ARREDART</h1>
+      <p class="subtitle">Gestione Applicazioni Compilate</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="search-section">
+      <div class="search-bar">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Cerca per nome, tipo o stato..."
+          autocomplete="off"
+        />
+        <button id="clearBtn" title="Cancella ricerca">✕</button>
+      </div>
+
+      <div class="filters">
+        <label>
+          Tipo:
+          <select id="filterTipo">
+            <option value="">Tutti</option>
+            <option value="preventivo">Preventivo</option>
+            <option value="consulenza">Consulenza</option>
+            <option value="fornitore">Fornitore</option>
+            <option value="lavoro">Candidatura Lavoro</option>
+          </select>
+        </label>
+
+        <label>
+          Stato:
+          <select id="filterStato">
+            <option value="">Tutti</option>
+            <option value="nuovo">Nuovo</option>
+            <option value="in_lavorazione">In lavorazione</option>
+            <option value="completato">Completato</option>
+            <option value="archiviato">Archiviato</option>
+          </select>
+        </label>
+
+        <label>
+          Ordina per:
+          <select id="sortBy">
+            <option value="data_desc">Data (più recente)</option>
+            <option value="data_asc">Data (più vecchio)</option>
+            <option value="nome_asc">Nome A→Z</option>
+            <option value="nome_desc">Nome Z→A</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <section class="results-section">
+      <div class="results-header">
+        <span id="resultsCount">0 risultati</span>
+      </div>
+
+      <div id="resultsList" class="results-list"></div>
+
+      <div id="emptyState" class="empty-state" style="display:none;">
+        <svg viewBox="0 0 64 64" width="64" height="64">
+          <circle cx="28" cy="28" r="16" fill="none" stroke="#ccc" stroke-width="3"/>
+          <line x1="40" y1="40" x2="56" y2="56" stroke="#ccc" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <p>Nessuna applicazione trovata.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modale dettaglio -->
+  <div id="modal" class="modal" style="display:none;">
+    <div class="modal-overlay" id="modalOverlay"></div>
+    <div class="modal-box">
+      <button class="modal-close" id="modalClose">✕</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
