@@ -3,30 +3,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ARREDART – Cerca Applicazioni Compilate</title>
+  <title>ARREDART – Gestione</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+
   <header>
     <div class="header-inner">
-      <h1>ARREDART</h1>
-      <p class="subtitle">Gestione Applicazioni &amp; Espositori</p>
+      <div>
+        <h1>ARREDART</h1>
+        <p class="subtitle">Gestione Applicazioni &amp; Espositori</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-ghost" id="btnExport" title="Esporta JSON">⬇ Esporta</button>
+        <button class="btn btn-ghost" id="btnReset" title="Ripristina dati di esempio">↺ Reset</button>
+      </div>
     </div>
   </header>
 
   <main>
     <section class="search-section">
       <div class="search-bar">
-        <input
-          type="text"
-          id="searchInput"
-          placeholder="Cerca in tutte le sorgenti..."
-          autocomplete="off"
-        />
-        <button id="clearBtn" title="Cancella ricerca">✕</button>
+        <input type="text" id="searchInput" placeholder="Cerca in tutte le sorgenti..." autocomplete="off" />
+        <button id="clearBtn" title="Cancella">✕</button>
       </div>
 
-      <!-- Tab sorgente -->
       <div class="tabs" id="tabs">
         <button class="tab active" data-sorgente="tutti">Tutti</button>
         <button class="tab" data-sorgente="applicazioni">Applicazioni compilate</button>
@@ -34,9 +35,8 @@
       </div>
 
       <!-- Filtri applicazioni -->
-      <div class="filters" id="filtersApp">
-        <label>
-          Tipo:
+      <div class="filters" id="filtersApp" style="display:none;">
+        <label>Tipo:
           <select id="filterTipo">
             <option value="">Tutti</option>
             <option value="preventivo">Preventivo</option>
@@ -45,8 +45,7 @@
             <option value="lavoro">Candidatura Lavoro</option>
           </select>
         </label>
-        <label>
-          Stato:
+        <label>Stato:
           <select id="filterStato">
             <option value="">Tutti</option>
             <option value="nuovo">Nuovo</option>
@@ -55,8 +54,7 @@
             <option value="archiviato">Archiviato</option>
           </select>
         </label>
-        <label>
-          Ordina:
+        <label>Ordina:
           <select id="sortApp">
             <option value="data_desc">Data (più recente)</option>
             <option value="data_asc">Data (più vecchio)</option>
@@ -68,8 +66,7 @@
 
       <!-- Filtri espositori -->
       <div class="filters" id="filtersExp" style="display:none;">
-        <label>
-          Categoria:
+        <label>Categoria:
           <select id="filterCategoria">
             <option value="">Tutte</option>
             <option value="mobili">Mobili</option>
@@ -79,8 +76,7 @@
             <option value="accessori">Accessori</option>
           </select>
         </label>
-        <label>
-          Città:
+        <label>Città:
           <select id="filterCitta">
             <option value="">Tutte</option>
             <option value="Milano">Milano</option>
@@ -91,8 +87,7 @@
             <option value="Napoli">Napoli</option>
           </select>
         </label>
-        <label>
-          Stato:
+        <label>Stato:
           <select id="filterStatoExp">
             <option value="">Tutti</option>
             <option value="attivo">Attivo</option>
@@ -100,8 +95,7 @@
             <option value="inattivo">Inattivo</option>
           </select>
         </label>
-        <label>
-          Ordina:
+        <label>Ordina:
           <select id="sortExp">
             <option value="nome_asc">Nome A→Z</option>
             <option value="nome_desc">Nome Z→A</option>
@@ -114,10 +108,11 @@
     <section class="results-section">
       <div class="results-header">
         <span id="resultsCount">0 risultati</span>
+        <button class="btn btn-primary" id="btnAdd">+ Aggiungi</button>
       </div>
       <div id="resultsList" class="results-list"></div>
       <div id="emptyState" class="empty-state" style="display:none;">
-        <svg viewBox="0 0 64 64" width="64" height="64">
+        <svg viewBox="0 0 64 64" width="56" height="56">
           <circle cx="28" cy="28" r="16" fill="none" stroke="#ccc" stroke-width="3"/>
           <line x1="40" y1="40" x2="56" y2="56" stroke="#ccc" stroke-width="3" stroke-linecap="round"/>
         </svg>
@@ -126,14 +121,50 @@
     </section>
   </main>
 
-  <!-- Modale dettaglio -->
-  <div id="modal" class="modal" style="display:none;">
-    <div class="modal-overlay" id="modalOverlay"></div>
+  <!-- ── Modale dettaglio ────────────────────────────────── -->
+  <div id="modalDetail" class="modal" style="display:none;">
+    <div class="modal-overlay" data-close="modalDetail"></div>
     <div class="modal-box">
-      <button class="modal-close" id="modalClose">✕</button>
-      <div id="modalContent"></div>
+      <button class="modal-close" data-close="modalDetail">✕</button>
+      <div id="detailContent"></div>
+      <div class="modal-footer">
+        <button class="btn btn-danger"   id="btnDelete">Elimina</button>
+        <button class="btn btn-secondary" id="btnEdit">Modifica</button>
+      </div>
     </div>
   </div>
+
+  <!-- ── Modale form create/edit ─────────────────────────── -->
+  <div id="modalForm" class="modal" style="display:none;">
+    <div class="modal-overlay" data-close="modalForm"></div>
+    <div class="modal-box modal-box--wide">
+      <button class="modal-close" data-close="modalForm">✕</button>
+      <h2 id="formTitle">Nuova voce</h2>
+      <form id="mainForm" novalidate>
+        <div id="formFields"></div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-ghost" data-close="modalForm">Annulla</button>
+          <button type="submit" class="btn btn-primary" id="btnSubmit">Salva</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ── Modale conferma elimina ─────────────────────────── -->
+  <div id="modalConfirm" class="modal" style="display:none;">
+    <div class="modal-overlay" data-close="modalConfirm"></div>
+    <div class="modal-box modal-box--small">
+      <h2>Conferma eliminazione</h2>
+      <p id="confirmMsg" style="margin:16px 0;font-size:.95rem;"></p>
+      <div class="form-actions">
+        <button class="btn btn-ghost" data-close="modalConfirm">Annulla</button>
+        <button class="btn btn-danger" id="btnConfirmDelete">Elimina</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" style="display:none;"></div>
 
   <script src="app.js"></script>
 </body>
