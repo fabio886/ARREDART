@@ -57,6 +57,50 @@ main {
   padding: 32px 20px;
 }
 
+/* Tabs */
+.tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 16px;
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 0;
+}
+
+.tab {
+  padding: 8px 18px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  border-radius: 4px 4px 0 0;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.tab:hover { color: var(--text); }
+
+.tab.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+  font-weight: 600;
+}
+
+/* Group header */
+.group-header {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  padding: 16px 0 8px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 8px;
+}
+
+.group-header:first-child { padding-top: 0; }
+
 /* Search */
 .search-section {
   margin-bottom: 28px;
@@ -176,6 +220,13 @@ main {
 .icon-fornitore   { background: #d4edda; }
 .icon-lavoro      { background: #e2d9f3; }
 
+/* Icone espositori */
+.icon-exp-mobili       { background: #fde2cc; }
+.icon-exp-illuminazione { background: #fff9c4; }
+.icon-exp-tessili      { background: #f3e5f5; }
+.icon-exp-cucine       { background: #dcedc8; }
+.icon-exp-accessori    { background: #e3f2fd; }
+
 .card-body {
   flex: 1;
   min-width: 0;
@@ -207,6 +258,14 @@ main {
 .badge-in_lavorazione { background: #fff3cd; color: #664d03; }
 .badge-completato    { background: #d1e7dd; color: #0a3622; }
 .badge-archiviato    { background: #e2e3e5; color: #41464b; }
+
+/* Badge stato espositori */
+.badge-exp-attivo   { background: #d1e7dd; color: #0a3622; }
+.badge-exp-sospeso  { background: #fff3cd; color: #664d03; }
+.badge-exp-inattivo { background: #e2e3e5; color: #41464b; }
+
+/* Badge tipo/categoria */
+.badge-tipo { background: #f0ede8; color: #666; }
 
 .card-meta {
   font-size: 0.82rem;
